@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CLI Weather Application</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fdf5f5; /* dark background */
+            color: #e0e0e0;
+            transition: background 0.8s ease;
+        }
+        .container {
+            background: rgba(20,20,20,0.95);
+            padding: 40px;
+            border-radius: 25px;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+        }
+        h1 {
+            color: #e5ebeb; /* bright cyan */
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+        }
+        select {
+            width: 80%;
+            padding:12px;
+            border-radius:15px;
+            border:1px solid #000000;
+            margin-bottom:15px;
+            font-size:16px;
+            background: #1c1c1c;
+            color: #e0e0e0;
+            transition: 0.3s;
+        }
+        select:hover {
+            background: #2c2c2c;
+        }
+        button {
+            padding:12px 25px;
+            border:none;
+            border-radius:15px;
+            background: linear-gradient(135deg, #20bdbd, #eaf1f3);
+            color:#121212;
+            cursor:pointer;
+            font-weight:600;
+            box-shadow: 0 5px 15px rgba(235, 240, 240, 0.95);
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,255,255,0.4);
+        }
+        .weather {
+            margin-top:25px;
+            text-align:left;
+            background: rgba(30,30,30,0.95);
+            padding:25px;
+            border-radius:20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        .weather:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+        }
+        .weather h2 {
+            color: #eaf2ef; /* light green for city name */
+        }
+        .weather p {
+            color: #e0e0e0;
+            font-weight:500;
+        }
+        .error {
+            color: #ff5555;
+            margin-top:15px;
+            font-weight:600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌤️ CLI WEATHER APPLICATION</h1>
+    <form method="POST">
+        <select name="city">
+            <option value="">-- Select City --</option>
+            {% for c in pakistani_cities %}
+                <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+    <div class="weather">
+        <h2>{{ weather.city }}, {{ weather.country }}</h2>
+        <p>🌡️ Temperature: {{ weather.temp }}°C</p>
+        <p>🤗 Feels Like: {{ weather.feels_like }}°C</p>
+        <p>💧 Humidity: {{ weather.humidity }}%</p>
+        <p>🌥 Condition: {{ weather.condition }}</p>
+        <p>💨 Wind Speed: {{ weather.wind }} m/s</p>
+
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
